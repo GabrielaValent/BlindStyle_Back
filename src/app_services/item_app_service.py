@@ -35,39 +35,3 @@ class ItemAppService:
 
     def delete_item(self, item_id: int, user_id: int, permanent: bool = False) -> Dict[str, str]:
         return self.item_service.delete_item(item_id, user_id, permanent)
-
-    # def search_items(
-    #     self,
-    #     user_id: int,
-    #     term: str,
-    #     page: int = 1,
-    #     size: int = 10,
-    #     status: Optional[ItemStatus] = ItemStatus.ACTIVE
-    # ) -> ItemList:
-    #     """
-    #     Pesquisa itens por termo
-        
-    #     Args:
-    #         user_id: ID do usuário
-    #         term: Termo de pesquisa
-    #         page: Número da página
-    #         size: Itens por página
-    #         status: Status dos itens
-
-    #     Returns:
-    #         ItemList: Lista paginada de itens encontrados
-    #     """
-    #     items, total = self.item_service.search_items(
-    #         user_id=user_id,
-    #         term=term,
-    #         page=page,
-    #         size=size,
-    #         status=status
-    #     )
-        
-    #     return ItemList(
-    #         items=[ItemSchema.model_validate(item) for item in items],
-    #         total=total,
-    #         page=page,
-    #         size=size
-    #     )
