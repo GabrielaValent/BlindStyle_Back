@@ -2,7 +2,7 @@ from fastapi import Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials 
 from src.app_services.description_app_service import DescriptionAppService
-from src.services.ai_service import GeminiService
+from src.services.ai_service import AIService
 from src.services.item_service import ItemService
 from src.core.db import get_db
 from src.core.di.container import Container
@@ -48,7 +48,7 @@ def get_item_app_service(db: Session = Depends(get_db)) -> ItemAppService:
 def get_description_app_service() -> DescriptionAppService:
     description_service = container.description_service()
     image_service = container.image_service()
-    gemini_service = GeminiService() 
+    gemini_service = AIService() 
     return DescriptionAppService(description_service=description_service, image_service=image_service, gemini_service=gemini_service)
 
 def get_suggestion_app_service(db: Session = Depends(get_db)) -> SuggestionAppService:

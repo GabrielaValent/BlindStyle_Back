@@ -1,6 +1,6 @@
 from dependency_injector import containers, providers
 
-from src.services.ai_service import GeminiService
+from src.services.ai_service import AIService
 from src.core.config.settings import settings
 
 from src.repositories.model_repository import ModelRepository
@@ -38,7 +38,7 @@ class Container(containers.DeclarativeContainer):
     
     auth_service = providers.Factory(AuthService, user_repository=user_repository)
     suggestion_service = providers.Factory(SuggestionService, suggestion_repository=suggestion_repository, item_repository=item_repository)
-    gemini_service = providers.Singleton(GeminiService)
+    gemini_service = providers.Singleton(AIService)
     description_service = providers.Factory(DescriptionService, model_repository=model_repository)
     image_service = providers.Factory(ImageService)
 
