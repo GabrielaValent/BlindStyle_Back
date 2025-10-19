@@ -12,7 +12,6 @@ from src.models.user import User
 from src.repositories.user_repository import UserRepository
 
 from src.services.auth_service import AuthService
-from src.services.oauth_service import OAuthService
 
 from src.app_services.item_app_service import ItemAppService
 from src.app_services.user_app_service import UserAppService
@@ -33,10 +32,6 @@ def get_user_repository(db: Session = Depends(get_db)) -> UserRepository:
 def get_auth_service(db: Session = Depends(get_db)) -> AuthService:
     user_repo = container.user_repository(db=db)
     return container.auth_service(user_repository=user_repo)
-
-def get_oauth_service(db: Session = Depends(get_db)) -> OAuthService:
-    user_repo = container.user_repository(db=db)
-    return container.oauth_service(user_repository=user_repo)
 
 # ============ App Services ============
 def get_user_app_service(db: Session = Depends(get_db)) -> UserAppService:
