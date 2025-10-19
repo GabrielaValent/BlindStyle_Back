@@ -12,7 +12,6 @@ from src.services.description_service import DescriptionService
 from src.services.item_service import ItemService
 from src.services.suggestion_service import SuggestionService
 from src.services.user_service import UserService
-from src.services.oauth_service import OAuthService
 from src.services.auth_service import AuthService
 from src.services.image_service import ImageService
 
@@ -38,7 +37,6 @@ class Container(containers.DeclarativeContainer):
     item_service = providers.Factory(ItemService, item_repository=item_repository)
     
     auth_service = providers.Factory(AuthService, user_repository=user_repository)
-    oauth_service = providers.Factory(OAuthService, user_repository=user_repository)
     suggestion_service = providers.Factory(SuggestionService, suggestion_repository=suggestion_repository, item_repository=item_repository)
     gemini_service = providers.Singleton(GeminiService)
     description_service = providers.Factory(DescriptionService, model_repository=model_repository)
