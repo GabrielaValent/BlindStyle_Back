@@ -66,7 +66,7 @@ class AIService:
                 
                 if not result:
                     return FeatureExtractionResponse(
-
+                        success=False,
                         description="Falha ao extrair features da imagem"
                     )
                 
@@ -75,62 +75,23 @@ class AIService:
                 
                 if "error" in features_data:
                     return FeatureExtractionResponse(
+                        success=False,
                         description=features_data.get("error"),
-
                     )
                 
                 features = ClothingFeatures(**features_data)
                 
                 return FeatureExtractionResponse(
-                    features = str(features),
+                    success=True,
+                    features = features,
                     description = self.generate_description_from_features(features.dict()) 
                 )
                 
         except Exception as e:
             return FeatureExtractionResponse(
                 success=False,
-                desription=f"Erro ao processar imagem: {str(e)}"
+                description=f"Erro ao processar imagem: {str(e)}"
             )
-    
-
-        
-        
-        
-        
-        
-        
-        
-    # def extract_features_from_url(self, image_url: str) -> FeatureExtractionResponse:
-    #     """
-    #     Extrai features de uma imagem via URL
-        
-    #     Args:
-    #         image_url: URL da imagem
-            
-    #     Returns:
-    #         FeatureExtractionResponse: Features extraídas ou erro
-    #     """
-    #     try:
-    #         # Baixa a imagem
-    #         response = requests.get(image_url, timeout=30)
-    #         response.raise_for_status()
-            
-    #         # Converte para base64
-    #         image_base64 = base64.b64encode(response.content).decode('utf-8')
-            
-    #         # Reutiliza o método base64
-    #         return self.extract_features_from_base64(image_base64)
-            
-    #     except requests.RequestException as e:
-    #         return FeatureExtractionResponse(
-    #             success=False,
-    #             error=f"Erro ao baixar imagem: {str(e)}"
-    #         )
-    #     except Exception as e:
-    #         return FeatureExtractionResponse(
-    #             success=False,
-    #             error=f"Erro inesperado: {str(e)}"
-    #         )
     
     def extract_features_from_folder(self, folder_path: str) -> Dict[str, Any]:
         return self.extractor.extract_features(folder_path)

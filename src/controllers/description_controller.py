@@ -20,34 +20,29 @@ router = APIRouter(
 )
 
 @router.post(
-  "/extract-features/upload", 
-  response_model=FeatureExtractionResponse,
-  summary="Extrai features via upload de arquivo",
-  description="Upload direto de imagem para extração de features"
+    "/extract-features/upload",
+    response_model=FeatureExtractionResponse,
+    summary="Extrai features via upload de arquivo",
+    description="Recebe base64 da imagem para extração de features"
 )
-async def extract_features_from_upload(file: UploadFile = File(..., description="Imagem da peça de roupa (JPG/PNG)"), current_user: User = Depends(get_current_user), app_service: DescriptionAppService = Depends(get_description_app_service)):
-    if not file.content_type or not file.content_type.startswith('image/'):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Arquivo deve ser uma imagem (JPG, PNG)"
-        )
-    
+async def extract_features_from_base64(
+    request: FeatureExtractionRequest,
+    current_user: User = Depends(get_current_user),
+    app_service: DescriptionAppService = Depends(get_description_app_service)
+):
     try:
-        contents = await file.read()
-        image_base64 = base64.b64encode(contents).decode('utf-8')
-        request = FeatureExtractionRequest(image_base64=image_base64)
-        result = app_service.extract_clothing_features(request)
+        _ = base64.b64decode(request.image_base64)
         
+        result = app_service.extract_clothing_features(request)
+
         if not result.success:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=result.error
+                detail=result.description
             )
-        
+
         return result
-        
-    except HTTPException:
-        raise
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

@@ -43,7 +43,7 @@ class DescriptionAppService:
         if not request.image_base64:
             return FeatureExtractionResponse(
                 success=False,
-                error="Forneça image_base64 ou image_url"
+                description="Forneça image_base64 ou image_url"
             )
 
         return self.gemini_service.extract_features_from_base64(
