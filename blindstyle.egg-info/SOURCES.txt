@@ -1,0 +1,7 @@
+README.md
+setup.py
+blindstyle.egg-info/PKG-INFO
+blindstyle.egg-info/SOURCES.txt
+blindstyle.egg-info/dependency_links.txt
+blindstyle.egg-info/requires.txt
+blindstyle.egg-info/top_level.txt
